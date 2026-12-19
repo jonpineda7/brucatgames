@@ -1,0 +1,58 @@
+.favorite-card { position: relative; display: grid; min-width: 0; }
+.favorite-card .home-featured-copy h3 { padding-right: 36px; }
+.favorite-card button.favorite-toggle {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #cdc4e6;
+  cursor: pointer;
+}
+.favorite-card button.favorite-toggle:hover { background: #392441; color: #ffafce; }
+.favorite-card button.favorite-toggle[aria-pressed=true] { color: #ff89b7; }
+.favorite-filter { margin-bottom: 16px; }
+.kids .favorite-filter { display: inline-block; margin: 12px 0 0 12px; }
+.favorite-filter > button[aria-pressed] {
+  border: 1px solid #645673;
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: .9rem;
+  background: #1b192c;
+  color: #f6d3e4;
+}
+.favorite-filter > button[aria-pressed=true] { background: #ffb8d4; color: #291624; }
+.favorite-filter p { margin-top: 10px; color: #ded9ea; line-height: 1.5; }
+.favorite-filter p button { border: none; background: transparent; color: #85edf4; text-decoration: underline; min-height: 44px; }
+.recent-game {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: 1px solid #594878;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #2b2045, #16172c);
+}
+.recent-game:hover { border-color: #ad9cff; }
+.recent-game span { font-size: .85rem; color: #d7c3ff; }
+.recent-game h2 { font-size: 1.18rem; margin-top: 4px; }
+.recent-game strong { color: #87e7f2; margin-left: auto; font-size: .95rem; }
+@media (max-width: 660px) {
+  .kids .favorite-filter { display: block; margin-left: 0; }
+  .kids .favorite-filter > button { width: 100%; }
+  .favorite-card .kids-skill { display: block; padding-right: 36px; }
+  .recent-game { padding: 12px; gap: 8px; }
+  .recent-game img { width: 54px; height: 54px; }
+  .recent-game div { flex: 1; }
+  .recent-game strong { width: 100%; padding-left: 62px; }
+}

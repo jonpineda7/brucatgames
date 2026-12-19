@@ -1,0 +1,174 @@
+.words { color: #fff9ec; padding-bottom: 20px; }
+.words button, .words-bar a {
+  border: 1px solid #62558c;
+  color: inherit;
+  font-weight: 750;
+  background: #252145;
+  border-radius: 16px;
+  min-height: 46px;
+  padding: 10px 16px;
+  transition: transform .16s, filter .16s;
+}
+.words button:enabled:hover, .words-bar a:hover { transform: translateY(-3px); filter: brightness(1.12); }
+.words button:enabled:active { transform: translateY(2px); }
+.words-bar, .words-tools, .words-slots, .words-tiles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.words-bar { justify-content: space-between; font-size: .9rem; margin-bottom: 16px; }
+.words-bar a { display: inline-flex; align-items: center; }
+.words-bar span { color: #ffdc81; font-weight: 850; }
+.words-scene {
+  display: grid;
+  background: linear-gradient(90deg, #100b35e8, #16113488 45%, #17103715), url('/games/palabras/selva.jpg') center / cover;
+  border-radius: 30px;
+  border: 2px solid #655294;
+  padding: clamp(24px, 4vw, 56px);
+  align-items: center;
+  gap: 24px;
+  isolation: isolate;
+}
+.words-welcome { grid-template-columns: 1.4fr 1fr; }
+.words-scene img { display: block; width: 100%; max-width: 390px; margin: auto; filter: drop-shadow(0 12px 15px #14082d80); }
+.words-welcome h1, .words-guide h1 {
+  font-size: clamp(2rem, 4.6vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-shadow: 0 4px #442973, 0 6px 8px #10082d;
+  font-weight: 950;
+}
+.words-welcome em { color: #ffda65; font-style: normal; }
+.words-welcome p { max-width: 430px; line-height: 1.5; margin: 22px 0; font-size: 1.12rem; text-shadow: 0 1px 5px #10082d; }
+.words .words-primary { color: #382208; background: #ffda57; border: 2px solid #fff6ab; box-shadow: 0 5px #c47523; font-size: 1.12rem; padding: 14px 24px; }
+.words > h2 { margin: 26px 0 14px; font-size: 1.4rem; }
+.words-map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.words-map button {
+  --hue: 175;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(hsl(var(--hue) 50% 24%), #1b1731);
+  border-color: hsl(var(--hue) 60% 54%);
+  padding: 18px 10px;
+}
+.words-map button:nth-child(2) { --hue: 125; }
+.words-map button:nth-child(3) { --hue: 215; }
+.words-map button:nth-child(4) { --hue: 295; }
+.words-map button:nth-child(5) { --hue: 28; }
+.words-map span { font-size: 2.7rem; }
+.words-map small { margin-top: auto; color: #ffe79e; }
+.words-play { grid-template-columns: 1fr 2fr; text-align: center; }
+.words-guide h1 { font-size: clamp(1.4rem, 2.5vw, 2.2rem); margin: 14px 0; }
+.words-guide p { color: #ffeb94; font-weight: 800; text-shadow: 0 2px 4px #10082d; }
+.words-puzzle {
+  border: 3px solid #cdb9ff;
+  border-radius: 26px;
+  padding: clamp(18px, 3vw, 34px);
+  background: #1c1540f5;
+  box-shadow: 0 12px 30px #09032070;
+  animation: words-arrive .3s ease-out;
+}
+.words-puzzle h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); outline: none; }
+.words-picture { display: block; font-size: clamp(3.6rem, 7vw, 5.5rem); margin: 10px auto; }
+.words-clue { font-size: 1.25rem; line-height: 1.5; font-weight: 650; }
+.words-tools, .words-slots, .words-tiles { margin-top: 18px; }
+.words-tools button { background: #382b62; }
+.words-slots span { min-width: 32px; padding: 5px; font-size: 1.25rem; font-weight: 800; color: #a4fbea; border-bottom: 3px solid currentColor; }
+.words-tiles button {
+  background: #92f2e1;
+  box-shadow: 0 5px #329d9c;
+  border: 2px solid #d8fff9;
+  min-width: 62px;
+  min-height: 58px;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 850;
+  color: #192344;
+}
+.words-tiles button:nth-child(3n+2) { background: #ffd879; box-shadow: 0 5px #ca9447; }
+.words-tiles button:nth-child(3n) { background: #ffb8da; box-shadow: 0 5px #b76799; }
+.words-tiles button:disabled { opacity: .28; }
+.words-tiles .words-wrong { animation: words-shake .25s; }
+.words-tiles .words-help { outline: 4px dashed white; outline-offset: 4px; }
+.words-feedback { margin-top: 20px; min-height: 1.6em; color: #ffecbd; line-height: 1.5; }
+.words-feedback strong { color: #97ffcb; font-size: 1.3rem; display: block; animation: words-arrive .35s; }
+.words-feedback + button { margin: 14px 0 5px; }
+.words-finish { display: grid; justify-items: center; gap: 20px; }
+@keyframes words-arrive { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+@keyframes words-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (max-width: 860px) {
+  .words-map { grid-template-columns: repeat(3, 1fr); }
+  .words-play { grid-template-columns: 1fr; gap: 14px; }
+  .words-guide { display: grid; grid-template-columns: 90px 1fr; align-items: center; }
+  .words-guide img { grid-row: span 2; }
+  .words-guide h1 { margin: 0; }
+}
+@media (max-width: 650px) {
+  .words-welcome { display: flex; flex-direction: column-reverse; text-align: center; padding: 18px 14px 26px; gap: 8px; background-image: linear-gradient(#100b3511, #100b35f5 68%), url('/games/palabras/selva.jpg'); }
+  .words-welcome img { max-width: 185px; }
+  .words-welcome p { font-size: 1rem; margin: 16px auto; }
+  .words-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .words-map button:last-child { grid-column: 1 / -1; }
+  .words-bar { gap: 5px; font-size: .78rem; }
+  .words-bar button, .words-bar a { padding: 8px; }
+  .words-play { padding: 10px; border-radius: 20px; }
+  .words-guide { grid-template-columns: 66px 1fr; }
+  .words-guide h1 { font-size: 1.15rem; }
+  .words-puzzle { padding: 16px 9px; border-radius: 18px; }
+  .words-tools, .words-slots, .words-tiles { gap: 10px; }
+  .words-tools button { font-size: .9rem; padding: 8px; }
+  .words-tiles button { min-width: 46px; min-height: 50px; padding: 8px 11px; }
+  .words-clue { font-size: 1.04rem; }
+}
+.words-play { position: relative; }
+.words-guide img { aspect-ratio: 4 / 5; object-fit: contain; }
+.words-play[data-reaction] .words-guide img { animation: words-jump .65s ease-out; }
+.words-play[data-reaction="sorpresa"] .words-guide img { animation: words-surprise .52s ease-out; }
+.words-play[data-reaction="estrella"] .words-puzzle,
+.words-play[data-reaction="victoria"] .words-puzzle {
+  border-color: #ffe684;
+  box-shadow: 0 0 28px #ffbd4566;
+}
+.words-play[data-reaction="sorpresa"] .words-puzzle { border-color: #95ddff; }
+.words-burst { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.words-burst span {
+  position: absolute;
+  left: 20%;
+  top: 38%;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #ffdf59;
+  text-shadow: 0 2px 3px #66250c;
+  opacity: 0;
+  animation: words-spark .9s ease-out;
+}
+.words-burst span:nth-child(even) { color: #97ffea; }
+.words-play[data-reaction="victoria"] .words-burst span {
+  left: 50%;
+  top: 50%;
+  animation-duration: 1.3s;
+  font-size: 2.3rem;
+}
+@keyframes words-jump {
+  35% { transform: translateY(-15px) scale(1.06) rotate(-4deg); }
+  70% { transform: translateY(2px) rotate(2deg); }
+}
+@keyframes words-surprise {
+  30% { transform: translateY(-8px) rotate(6deg); }
+  65% { transform: rotate(-3deg); }
+}
+@keyframes words-spark {
+  0% { transform: scale(.3); opacity: 0; }
+  28% { opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateX(var(--reach)) scale(1.15); opacity: 0; }
+}
+@media (max-width: 860px) {
+  .words-burst span { left: 12%; top: 10%; }
+  .words-guide { grid-template-columns: 86px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .words * { animation: none !important; transition: none !important; }
+}

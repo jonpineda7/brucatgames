@@ -1,43 +1,93 @@
-import { CATALOG, availableGames } from '../catalog/catalog.js'
+import { FavoriteCard, FavoriteFilter } from '../home/Library.jsx'
+import { useFavorites } from '../home/library.js'
+import { availableGames } from '../catalog/catalog.js'
+import { learningGroups, recommendations } from '../catalog/learning.js'
 import './CategoryView.css'
 
 const base = import.meta.env.BASE_URL
 
-function CategoryTile({ game, index }) {
-  const content = <>
-    <div className="neon-tile-heading"><span className="tile-number">{index + 1}</span><h2>{game.title}</h2></div>
-    <div className={`neon-tile-art art-${game.id}`} aria-hidden="true"><img className="game-cover" src={`${base}images/game-covers/${game.image}`} alt="" width="512" height="512" loading="lazy" decoding="async" draggable={false} /></div>
-    <p>{game.text}{game.age && <small className="game-age">Infantil · {game.age}</small>}</p>
-    <span className="tile-skill">{game.skill}</span>
-    <span className={`tile-availability ${game.href ? 'tile-play' : ''}`}>{game.href ? 'Jugar ahora ↗' : 'Próximamente'}</span>
-  </>
-  return game.href
-    ? <a className={`neon-game-tile neon-${game.color}`} href={game.href} aria-label={`Jugar ${game.title}`}>{content}</a>
-    : <article className={`neon-game-tile neon-${game.color} tile-upcoming`} aria-label={`${game.title}, próximamente`}>{content}</article>
+function CategoryTile({ game, tip }) {
+  return (
+    <a className={`kids-card kids-${game.color}`} href={game.href}
+      aria-labelledby={`play-${game.id} name-${game.id}`} aria-describedby={`info-${game.id}`}>
+      <div className="kids-art">
+        <img src={`${base}images/game-covers/${game.image}`} alt="" width="512" height="512" loading="lazy" />
+      </div>
+      <div className="kids-copy">
+        <span className="kids-skill">{game.skill}</span>
+        <h2 id={`name-${game.id}`}>{game.title}</h2>
+        <p id={`info-${game.id}`}>{tip || game.text}</p>
+        <div className="kids-action">
+          {!tip && game.age && <span>{game.age}</span>}
+          <strong id={`play-${game.id}`}>Jugar <span aria-hidden="true">→</span></strong>
+        </div>
+      </div>
+    </a>
+  )
 }
 
-export default function CategoryView({ categoryId = 'infantil' }) {
-  const category = CATALOG.categories.find(item=>item.id===categoryId)
-  if (!category || category.status!=='available') return null
-  const games=availableGames(categoryId),available=games.length
+export default function CategoryView({ categoryId, selection, onSelect }) {
+  const games = availableGames(categoryId)
+  const favorites = useFavorites(games)
+  const onlyFavorites = !!selection?.favorites
+  const { group, skill } = selection ?? {}
+  const activities = group ? recommendations(group, games) : []
+  const skills = [...new Set(activities.flatMap(item => item.skills))]
+  const catalog = games.filter(game => !onlyFavorites || favorites.has(game.id))
+  const entries = group ? recommendations(group, games, skill) : catalog.map(game => ({ game }))
+
   return (
-    <section className="neon-category" aria-labelledby="category-heading">
-      <aside className="category-mascot" aria-label="BruCatGames">
-        <img className="category-brand-art" src={`${base}images/brucatgames-logo.png`} alt="BruCat Games" width="1536" height="1024" />
-        <img className="category-gorilla" src={`${base}images/categories/gorilla-playing.png`} alt="Gorila de BruCatGames jugando con un control y audífonos" width="1109" height="1419" />
-        <span className="mascot-message">¡Tu próxima<br /><strong>aventura te espera!</strong></span>
-        <a className="category-back" href="#/">← Volver al inicio</a>
-      </aside>
-      <div className="category-catalog">
-        <header className="neon-category-header">
-          <div><span className="eyebrow">EXPLORA · DESCUBRE · JUEGA</span><h1 id="category-heading">{category.title}</h1><p>{category.catalogDescription}</p></div>
-          <span className="neon-category-badge"><span aria-hidden="true">🎮</span> Categoría: {category.name}</span>
-        </header>
-        <div className="category-catalog-status"><span><i className="live-dot" /> {available} {available === 1 ? 'juego disponible' : 'juegos disponibles'}</span><span>Más aventuras en preparación</span></div>
-        <div className="neon-games-grid">
-          {games.map((game, index) => <CategoryTile key={game.id} game={game} index={index} />)}
+    <section className="kids" aria-labelledby="kids-heading">
+      <header className="kids-intro">
+        <div>
+          <h1 id="kids-heading">Juegos <span className="gradient-text">infantiles</span></h1>
+          <p>Elige una aventura o busca actividades por edad.</p>
         </div>
-        <p className="category-roadmap-note">{available} {available===1?'aventura lista':'aventuras listas'} para jugar. ¡Elige tu favorita!</p>
+        <img src={`${base}images/categories/gorilla-playing.png`} alt="" width="1109" height="1419" />
+      </header>
+      <div className="kids-modes" role="group" aria-label="Explorar juegos">
+        <button aria-pressed={!group && !onlyFavorites} onClick={() => onSelect(null)}>Todos los juegos</button>
+        <button aria-pressed={!!group} onClick={() => onSelect(group ? selection : { group: learningGroups[0] })}>Aprende con BruCat</button>
+      </div>
+      <FavoriteFilter active={onlyFavorites} count={favorites.size}
+        onChange={active => onSelect(active ? { favorites: true } : null)} />
+      {group && (
+        <fieldset className="kids-ages">
+          <legend>Elige una edad orientativa</legend>
+          <div>
+            {learningGroups.map(option => (
+              <button key={option.age} aria-pressed={group === option} onClick={() => onSelect({ group: option })}>
+                <img src={`${base}images/categories/${option.image}`} alt="" width="112" height="112" />
+                <span><strong>{option.age} años</strong>{option.name}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {skills.length > 1 && (
+        <fieldset className="kids-skills">
+          <legend>¿Qué quieres practicar?</legend>
+          <div>
+            <button aria-pressed={!skill} onClick={() => onSelect({ group })}>Todo</button>
+            {skills.map(label => (
+              <button key={label} aria-pressed={skill === label} onClick={() => onSelect({ group, skill: label })}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <p className="kids-count" role="status">
+        {entries.length === 1 ? '1 juego' : `${entries.length} juegos`}
+        {group ? ` para ${group.age} años` : ' disponibles'}
+        {skill && ` · ${skill}`}
+      </p>
+      <div className="kids-grid">
+        {entries.map(({ game, tip }) => (
+          <FavoriteCard key={game.id} game={game} selected={favorites.has(game.id)}>
+            <CategoryTile game={game} tip={tip} />
+          </FavoriteCard>
+        ))}
       </div>
     </section>
   )
