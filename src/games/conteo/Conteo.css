@@ -1,0 +1,135 @@
+.count-game { color: #fff; text-align: center; }
+.count-game button, .count-bar a {
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  border: 1px solid #625d88;
+  background: #242041;
+  font-weight: 750;
+  color: white;
+  touch-action: manipulation;
+}
+.count-game button:enabled:hover { filter: brightness(1.1); }
+.count-game button:enabled:active { transform: translateY(3px); }
+.count-game button:focus-visible { outline: 4px solid #ffbb39; outline-offset: 3px; }
+.count-bar, .count-answers, .count-guide {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.count-bar { justify-content: space-between; margin-bottom: 16px; }
+.count-bar a { display: grid; place-items: center; }
+.count-bar strong { color: #ffe389; }
+.count-scene {
+  padding: clamp(16px, 3vw, 42px);
+  background: linear-gradient(90deg, #062e38c9, #07322e33 70%), url('/games/conteo/huerto.jpg') center / cover;
+  border: 2px solid #4fc9af;
+  border-radius: 28px;
+}
+.count-welcome, .count-board, .count-result {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 24px;
+}
+.count-welcome { grid-template-columns: 1.1fr 1fr; text-align: left; }
+.count-welcome img { grid-column: 2; grid-row: 1; }
+.count-scene img { width: 100%; max-width: 370px; display: block; margin: auto; filter: drop-shadow(0 8px 10px #092d3480); }
+.count-welcome h1, .count-guide h1 {
+  color: white;
+  font-size: clamp(2.5rem, 5vw, 4.7rem);
+  font-weight: 950;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-shadow: 0 4px #093c47, 0 6px 9px #062a43;
+  outline: none;
+}
+.count-welcome em { color: #ffe15e; display: block; font-style: normal; }
+.count-welcome p { font-size: 1.2rem; font-weight: 700; color: white; margin: 20px 0; text-shadow: 0 2px 5px #022530; }
+.count-game .count-primary {
+  background: #ffdb50;
+  color: #402600;
+  border: 2px solid #fff2a6;
+  box-shadow: 0 5px #b96214;
+  font-size: 1.25rem;
+  padding: 14px 28px;
+}
+.count-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+.count-map button { display: grid; gap: 6px; padding: 18px 8px; background: #16383d; border-color: #398b86; }
+.count-map button:nth-child(2) { background: #1c315b; border-color: #4584b6; }
+.count-map button:nth-child(3) { background: #3d235d; border-color: #885ebc; }
+.count-map button:nth-child(4) { background: #55263e; border-color: #c56184; }
+.count-map strong { font-size: 1.7rem; }
+.count-map span { color: #ffeda5; }
+.count-guide { flex-direction: column; }
+.count-guide h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.count-guide img { max-width: 260px; aspect-ratio: 1; object-fit: contain; }
+.count-guide button { font-size: 1.25rem; }
+.count-panel {
+  background: #fff9e9;
+  color: #133953;
+  border: 4px solid #ffd675;
+  box-shadow: 0 7px #a66828, 0 15px 30px #10332770;
+  border-radius: 24px;
+  padding: clamp(16px, 2vw, 30px);
+}
+.count-fruit { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 78px)); gap: 9px; justify-content: center; }
+.count-fruit button {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 44px;
+  padding: 0;
+  background: #ffecaa;
+  border: 2px solid #e7ac39;
+  font-size: clamp(1.65rem, 4.2vw, 3rem);
+  line-height: 1;
+  box-shadow: 0 3px #e6aa37;
+}
+.count-fruit button:disabled { background: #c8f4d9; border-color: #4ea787; box-shadow: none; cursor: default; }
+.count-fruit button:disabled span { opacity: .68; }
+.count-fruit b { position: absolute; inset: 0; display: grid; place-items: center; color: #123c4a; text-shadow: 0 1px 5px white; font-size: .84em; }
+.count-message { font-size: clamp(1.18rem, 2.8vw, 1.6rem); margin: 18px 0 12px; font-weight: 850; }
+.count-answers button {
+  background: #205ca7;
+  font-size: 2rem;
+  padding: 7px;
+  min-width: 62px;
+  box-shadow: 0 4px #13395c;
+}
+.count-answers button:nth-child(2) { background: #863a99; }
+.count-answers button:nth-child(3) { background: #086c64; }
+.count-game .count-hint { outline: 4px dashed #b45108; outline-offset: 3px; }
+.count-game .count-retry { color: #14435e; background: transparent; border: none; margin-top: 12px; }
+.count-result .count-panel { display: grid; justify-items: center; gap: 20px; }
+.count-result h1 { font-size: 2rem; line-height: 1.1; color: #143b50; }
+.count-result p { font-size: 1.4rem; }
+@media (max-width: 800px) {
+  .count-board, .count-result { grid-template-columns: 1fr; gap: 14px; }
+  .count-guide { flex-direction: row; gap: 8px; }
+  .count-guide h1 { font-size: 1.32rem; }
+  .count-guide img { width: 24%; max-width: 96px; margin: 0; }
+  .count-guide button { padding: 8px; min-width: 44px; }
+  .count-result img { width: 140px; }
+  .count-fruit button { font-size: clamp(1.6rem, 8vw, 2.5rem); }
+}
+@media (max-width: 600px) {
+  .count-scene { padding: 12px 8px 18px; border-radius: 20px; background-image: linear-gradient(#04313870, #023331c9), url('/games/conteo/huerto.jpg'); }
+  .count-welcome { display: flex; flex-direction: column; gap: 8px; text-align: center; padding-bottom: 12px; }
+  .count-welcome img { max-width: 184px; }
+  .count-welcome p { font-size: 1rem; margin: 14px 0; }
+  .count-bar { gap: 5px; font-size: .82rem; flex-wrap: wrap; }
+  .count-bar button, .count-bar a { padding: 8px; }
+  .count-panel { padding: 14px 6px; border-width: 2px; border-radius: 16px; }
+  .count-fruit { gap: 7px 4px; }
+  .count-fruit button { border-radius: 12px; }
+  .count-map { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .count-map button { padding: 10px 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .count-happy, .count-fruit b, .count-message strong { animation: count-pop .45s ease-out; }
+  .count-oops { animation: count-oops .45s ease-out; }
+  .count-map button:hover { transform: translateY(-3px); }
+}
+@keyframes count-pop { 45% { transform: translateY(-6px) scale(1.09); } }
+@keyframes count-oops { 35% { transform: rotate(-6deg); } 75% { transform: rotate(4deg); } }

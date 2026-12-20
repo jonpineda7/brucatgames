@@ -6,6 +6,7 @@ import { availableCategories,availableGames,allAvailableGames,isAvailableRoute }
 import { revealSection,returnToTop } from './home/navigation.js'
 import './App.css'
 
+const Conteo = lazy(() => import('./games/conteo/Conteo.jsx'))
 const Palabras = lazy(() => import('./games/palabras/Palabras.jsx'))
 const MemoryGame = lazy(() => import('./games/MemoryGame'))
 const GorilaLoco = lazy(() => import('./games/gorila-loco/GorilaLoco'))
@@ -14,7 +15,7 @@ const MathAdventure = lazy(() => import('./games/math-adventure/MathAdventure'))
 const DetectiveBruCat = lazy(() => import('./games/detective/DetectiveBruCat'))
 const LaUltimaMordida = lazy(() => import('./games/ultima-mordida/LaUltimaMordida'))
 const base = import.meta.env.BASE_URL
-const gameViews={palabras:Palabras,memory:MemoryGame,'gorila-loco':GorilaLoco,'conecta-colores':ConectaColores,'ultima-mordida':LaUltimaMordida,detective:DetectiveBruCat,math:MathAdventure}
+const gameViews={conteo:Conteo,palabras:Palabras,memory:MemoryGame,'gorila-loco':GorilaLoco,'conecta-colores':ConectaColores,'ultima-mordida':LaUltimaMordida,detective:DetectiveBruCat,math:MathAdventure}
 const subscribe = callback => { window.addEventListener('hashchange', callback); return () => window.removeEventListener('hashchange', callback) }
 const getRoute = () => window.location.hash.slice(1) || '/'
 

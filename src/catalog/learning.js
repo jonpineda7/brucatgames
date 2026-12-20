@@ -1,4 +1,5 @@
 const skillsByGame = {
+  conteo: ['Matemáticas'],
   palabras: ['Lenguaje y comprensión'],
   memory: ['Memoria y atención'],
   'conecta-colores': ['Lógica y razonamiento'],
@@ -13,6 +14,7 @@ export const learningGroups = [
     name: 'Exploradores',
     image: 'exploradores.png',
     activities: [
+      { id: 'conteo', tip: 'Toca cada banana, escucha el número y descubre cuántas hay. Empieza del 1 al 5.' },
       { id: 'palabras', tip: 'Escucha las palabras en la Isla de las vocales e identifica el primer sonido.' },
       { id: 'memory', tip: 'Busca las seis parejas en familia. Di en voz alta qué ves en cada carta.' },
       { id: 'conecta-colores', tip: 'Empieza en el nivel 1. Señala los puntos del mismo color antes de unirlos.' },

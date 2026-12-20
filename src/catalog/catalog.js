@@ -1,5 +1,6 @@
 // Shared catalogue: availability is explicit and independent of presentation.
 const games = [
+  { categoryId: 'infantil', status: 'available', id: 'conteo', image: 'conteo.png', title: 'Cuenta con BruCat', text: 'Toca las bananas y aprende a contar del 1 al 20 con BruCat.', skill: 'Matemáticas y conteo', color: 'green', href: '#/infantil/cuenta-con-brucat', age: '4–5 años' },
   { categoryId: 'infantil', status: 'available', id: 'palabras', image: 'palabras.png', title: 'BruCat y las palabras perdidas', text: 'Rescata las vocales, arma palabras y descubre los cuentos del libro mágico.', skill: 'Lenguaje y comprensión', color: 'gold', href: '#/infantil/palabras-perdidas', age: '4–9 años' },
   { categoryId: 'infantil', status: 'available', id: 'memory', image: 'memoria-gorila.png', title: 'Memoria Gorila', text: 'Encuentra los pares y entrena tu memoria.', skill: 'Memoria y atención', color: 'violet', href: '#/infantil/memoria' },
   { categoryId: 'infantil', status: 'available', id: 'gorila-loco', image: 'gorila-loco.png', title: 'Gorila Loco', text: 'Atrapa animales, evita trampas y supera tu récord.', skill: 'Reflejos y coordinación', color: 'green', href: '#/infantil/gorila-loco', age: '4–10 años' },
